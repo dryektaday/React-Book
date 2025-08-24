@@ -1,10 +1,13 @@
+import BookShow from "./BookShow";
 
+function BookList({books}){
 
-
-function BookList(){
+    const renderBooks = books.map((book) => {
+        return ( <BookShow key={book.id} book={book}/>)
+    });
     return (
-        <div>
-            BookList
+        <div className="book-list">
+            {renderBooks}
         </div>
     )
 }
