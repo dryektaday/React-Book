@@ -13,13 +13,14 @@ const[showEdit,setShowEdit]=useState(false);
         setShowEdit(!showEdit);
     }
 
-    const handleSubmit = () => {
+    const handleSubmit = (id,newTitle) => {
         setShowEdit(false);
+        onEdit(id,newTitle);
     }
 
     let content=<div><h3>{book.title}</h3></div>
     if(showEdit){
-        content=(<BookEdit onSubmit={handleSubmit} onEdit={onEdit} book={book} />)
+        content=(<BookEdit onSubmit={handleSubmit}  book={book} />)
     }
 
     return (
