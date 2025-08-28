@@ -1,11 +1,31 @@
+import {useState} from "react";
 
 
 
-function BookEdit(){
+
+
+function BookEdit({book,onEdit,onSubmit}){
+    const[title, setTitle]=useState(book.title);
+
+    const handleChange=(event)=>{
+        setTitle(event.target.value);
+    }
+
+    const handleSubmit=(event)=>{
+        event.preventDefault();
+        onEdit(book.id,title);
+        onSubmit();
+    }
     return (
-        <div>
-            BookEdit
-        </div>
+      <form onSubmit={handleSubmit} className="book-edit">
+          <label>Title</label>
+          <input  className="input" onChange={handleChange} value={title} />
+          <button className="button is-primary">
+              Save
+          </button>
+
+
+      </form>
     )
 }
 

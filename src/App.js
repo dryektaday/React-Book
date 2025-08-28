@@ -6,6 +6,17 @@ function App() {
 
     const [books, setBooks] = useState([]);
     // const [selectedBookId, setSelectedBookId] = useState(null);
+
+    const editBookById = async (id, newTitle) => {
+        const updateBooks = books.map((book) => {
+            if (book.id === id) {
+                return {...book, title: newTitle};
+            }
+            return book;
+        });
+        setBooks(updateBooks);
+    };
+
     const createBook = async (title) => {
     // add hard code
         const updateBooks= [
@@ -15,10 +26,16 @@ function App() {
 
         setBooks(updateBooks);
     };
+    
+    const deleteBookById = (id) => {
+        const updatedBooks = books.filter((book) => book.id !== id);
+        setBooks(updatedBooks);
+    };
+
     return(<div className="app">
-        <BookList books={books}/>
+        <BookList onEdit={editBookById} books={books} onDelete={deleteBookById}/>
         <BookCreate onCreate={createBook}/>
     </div>);
 }
 
-export default App
+export default App;
